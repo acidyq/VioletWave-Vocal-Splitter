@@ -1,0 +1,21 @@
+{
+  "name": "violetwave-vocal-splitter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:client": "npm --workspace client run dev",
+    "dev:server": "npm --workspace server run dev",
+    "start": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
+    "build": "npm --workspace server run build && npm --workspace client run build",
+    "lint": "npm --workspace client run lint && npm --workspace server run lint"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
